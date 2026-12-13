@@ -144,12 +144,12 @@ function session(x,vid){
 }
 function weekView(){
  const s=sec('Your week'),rows=s.tables[0].slice(1);
- return `<p class="lead">${esc(s.lead)}</p><section class="card"><div class="ch"><h2>Each week</h2><span>Per week</span></div>${rows.map(r=>`<div class="wk"><b>${esc(r[0])}</b><em>${esc(fix(r[2]))}</em><div class="pw">${esc(r[1])}</div></div>`).join('')}</section>${cards(s.cards)}${s.example?`<p class="lead">${esc(s.example)}</p>`:''}`;
+ return `<section class="card"><div class="ch"><h2>Each week</h2><span>Per week</span></div>${rows.map(r=>`<div class="wk"><b>${esc(r[0])}</b><em>${esc(fix(r[2]))}</em><div class="pw">${esc(r[1])}</div></div>`).join('')}</section>${cards(s.cards)}${s.example?`<p class="lead">${esc(s.example)}</p>`:''}`;
 }
 function bowlView(){
  const s=sec('Bowling build-up'),rows=s.tables[0].slice(1);
  const max=Math.max(...rows.map(r=>+String(r[4]).split('→').pop().trim()||0));
- return `<p class="lead">${esc(s.lead)}</p><section class="card"><div class="ch"><h2>Steps</h2><span>Balls a week</span></div>${rows.map(r=>{const v=+String(r[4]).split('→').pop().trim()||0;return `<div class="st"><div class="k">${/^\d+$/.test(r[0])?'Step '+esc(r[0]):esc(r[0])}</div><div class="d">${esc(r[1])} sessions × ${esc(r[2])} balls<small>${esc(r[3])}</small></div><div class="tot">${esc(r[4])}</div><div class="bar"><i style="width:${(v/max*100).toFixed(1)}%"></i></div></div>`}).join('')}</section>${cards(s.cards)}`;
+ return `<section class="card"><div class="ch"><h2>Steps</h2><span>Balls a week</span></div>${rows.map(r=>{const v=+String(r[4]).split('→').pop().trim()||0;return `<div class="st"><div class="k">${/^\d+$/.test(r[0])?'Step '+esc(r[0]):esc(r[0])}</div><div class="d">${esc(r[1])} sessions × ${esc(r[2])} balls<small>${esc(r[3])}</small></div><div class="tot">${esc(r[4])}</div><div class="bar"><i style="width:${(v/max*100).toFixed(1)}%"></i></div></div>`}).join('')}</section>${cards(s.cards)}`;
 }
 function render(){
  const T=TABS.find(t=>t.id===tab),V=T.views.find(v=>v.id===sub[tab])||T.views[0];
@@ -160,7 +160,7 @@ function render(){
  let h='';
  if(V.id==='week')h=weekView();
  else if(V.id==='bowl')h=bowlView();
- else{const f=sess(V.s);const lead=f.sec.lead||(tab==='gym'&&!V.id.startsWith('s')?'Power first while fresh. Tap a rest time to start the clock.':'');h=(lead?`<p class="lead">${esc(fix(lead))}</p>`:'')+session(f.s,V.id)+cards(f.sec.cards)}
+ else{const f=sess(V.s);const lead=f.sec.lead||'';h=(lead?`<p class="lead">${esc(fix(lead))}</p>`:'')+session(f.s,V.id)+cards(f.sec.cards)}
  document.getElementById('view').innerHTML=h;
 }
 document.addEventListener('click',e=>{
